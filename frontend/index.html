@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Full House Flower</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar glass-effect sticky">
+        <div class="nav-content">
+            <h1 class="logo">FULL HOUSE</h1>
+            <ul class="nav-links">
+                <li><a href="#" class="active">探索</a></li>
+                <li><a href="#">系列</a></li>
+                <li><a href="#">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content" data-aos="fade-up">
+            <h2 class="hero-title">遇见自然之美</h2>
+            <p class="hero-subtitle">寻觅专属你的花楹诗意</p>
+        </div>
+        
+        <div class="search-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="search-box glass-effect">
+                <input type="text" class="search-input" placeholder="输入你想寻找的花卉名称或特点...">
+                <button class="search-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="section">
+            <div class="section-header" data-aos="fade-up">
+                <h2>本季甄选</h2>
+                <a href="#" class="view-all">查看全部</a>
+            </div>
+            <div class="featured-flowers">
+                <!-- Data will be populated via core.js -->
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header" data-aos="fade-up">
+                <h2>花卉百科</h2>
+            </div>
+            <div class="flower-grid">
+                <!-- Data will be populated via core.js -->
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+    </script>
+    <!-- Removed mock data include, directly include core file to hit backend -->
+    <script src="js/core.js"></script>
+</body>
+</html>

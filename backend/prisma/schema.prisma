@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Flower {
+  id               String   @id
+  category         String
+  name             String
+  latinName        String
+  price            Float
+  stock            Int
+  description      String
+  latinDescription String?
+  image            String
+  careTips         String
+  tags             String   
+  createdAt        DateTime @default(now())
+}

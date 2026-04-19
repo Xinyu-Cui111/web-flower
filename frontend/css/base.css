@@ -1,0 +1,330 @@
+/* 引入顶级中英文字体 */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Noto+Serif+SC:wght@200;300;400;500;600&family=Jost:wght@300;400;500;600&display=swap');
+
+:root {
+    /* 核心色板 - 顶级法式花艺高级感 (白金/柔雾粉/高级灰) */
+    --text-main: #2c2c2c;
+    /* 主标题与核心文字，深空灰 */
+    --text-light: #8e8e93;
+    /* 次级文字灰，增加呼吸感 */
+    --bg-warm: #fcfcfc;
+    /* 极浅暖白底色，接近宣纸色 */
+    --bg-gray: #f7f7f8;
+    /* 高级浅灰，用于卡片或区隔块 */
+
+    /* 品牌强调色 */
+    --primary-pink: #e8c6c8;
+    /* 更明亮温柔的柔雾粉 */
+    --primary-gold: #d9c5b2;
+    /* 雅致白金，用于边框和按钮线 */
+    --accent-color: #f2e6e6;
+    /* 更浅的辅助粉色 */
+
+    /* 动效与阴影 */
+    --glass-bg: rgba(253, 253, 253, 0.85);
+    /* 更清透的毛玻璃 */
+    --shadow-soft: 0 10px 40px rgba(232, 198, 200, 0.15);
+    /* 带点粉色的微弱阴影 */
+    --shadow-strong: 0 20px 50px rgba(232, 198, 200, 0.25);
+    --transition-ios: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* iOS 弹性回弹动画曲线 */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 基础设置 */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+    line-height: 1.8;
+    /* 增大行高增强阅读舒适度 */
+    letter-spacing: 0.02em;
+    /* 字距微调 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+.serif {
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    /* 中英搭配的高级感 */
+    letter-spacing: 0.05em;
+    font-weight: 400;
+    /* 去除粗体，追求纤细清秀 */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================================== */
+/* 1. 顶部通告 & 毛玻璃 Navbar */
+/* ================================== */
+.top-announcement {
+    background: #1d1d1f;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 76px;
+    /* 增高导航栏 */
+
+    /* 核心：清爽且克制的毛玻璃 */
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    transition: var(--transition-ios);
+}
+
+.nav-logo {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    transition: var(--transition-ios);
+    position: relative;
+}
+
+.nav-logo::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background-color: var(--primary-pink);
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: var(--transition-ios);
+}
+
+.nav-logo:hover,
+.nav-logo.active {
+    color: var(--primary-pink);
+}
+
+.nav-logo:hover::after,
+.nav-logo.active::after {
+    width: 100%;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    /* 增加大间隙 */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-light);
+    /* 更次级的颜色，更高级 */
+    font-size: 13px;
+    /* 缩小一点字号，极简风格 */
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: var(--transition-ios);
+    position: relative;
+}
+
+/* 导航底边动效 */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background-color: var(--primary-pink);
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: var(--transition-ios);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--primary-pink);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* ================================== */
+/* 2. 导航图标与角标 */
+/* ================================== */
+.nav-icons {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-icon {
+    position: relative;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 300;
+    /* 去除图标厚重感 */
+    transition: var(--transition-ios);
+}
+
+.nav-icon:hover,
+.nav-icon.active {
+    color: var(--primary-pink);
+    transform: none;
+    /* 去除原本的廉价放大效果 */
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: var(--primary-pink);
+    color: #fff;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(213, 168, 171, 0.4);
+}
+
+/* ================================== */
+/* 3. 全局通用按钮设计 - 白金极简 */
+/* ================================== */
+.btn-pill-pink {
+    background: var(--primary-pink);
+    /* 使用柔雾粉作为主色 */
+    color: #fff;
+    padding: 13px 38px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    /* iOS 风格的胶囊圆角 */
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition-ios);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(232, 198, 200, 0.4);
+    /* 粉色发光阴影 */
+}
+
+.btn-pill-pink:hover {
+    background: var(--primary-pink);
+    color: #fff;
+    transform: scale(1.05) translateY(-2px);
+    /* 悬浮时 Q弹放大 */
+    box-shadow: 0 12px 25px rgba(232, 198, 200, 0.6);
+}
+
+/* ================================== */
+/* 4. 全局页脚 Footer */
+/* ================================== */
+.main-footer {
+    background: #f5f5f7;
+    padding: 80px 20px 40px;
+    margin-top: 100px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+}
+
+.footer-tagline {
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 13px;
+    transition: var(--transition-ios);
+}
+
+.footer-nav a:hover {
+    color: var(--primary-pink);
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.05);
+    margin: 40px 0;
+}
+
+.copyright {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 2;
+}
+
+/* 响应式基础 */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    /* 移动端通常隐藏菜单或使用汉堡包 */
+}

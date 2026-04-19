@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员登录 | Full House - 开启浪漫之旅</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+
+<body class="warm-theme">
+    <div class="top-announcement">
+        顺丰冷链包邮 | 首次订阅尊享 8.5 折
+    </div>
+
+                                    <nav class="navbar">
+        <a href="../index.html" class="nav-logo">Full House</a>
+        <ul class="nav-menu">
+            <li><a href="../index.html#philosophy">品牌故事</a></li>
+            <li><a href="display.html">花卉百科</a></li>
+            <li><a href="order.html">周期订阅</a></li>
+        </ul>
+        <ul class="nav-icons">
+            <li class="nav-icon-item">
+                <a href="login.html" class="nav-icon active" data-tooltip="我的账户">
+                    <i class="far fa-user"></i>
+                </a>
+            </li>
+            <li class="nav-icon-item">
+                <a href="wishlist.html" class="nav-icon" data-tooltip="心愿单">
+                    <i class="far fa-heart"></i>
+                </a>
+            </li>
+            <li class="nav-icon-item">
+                <a href="purchase.html" class="nav-icon" data-tooltip="购物袋">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="auth-wrapper">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1 class="serif">会员登录</h1>
+                <p class="subtitle">探索 Full House 全新花植体验</p>
+            </div>
+
+            <form action="#" id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group-floating">
+                    <input type="text" id="account" required placeholder=" ">
+                    <label for="account">邮箱 / 手机号</label>
+                </div>
+
+                <div class="form-group-floating">
+                    <input type="password" id="pwd" required placeholder=" ">
+                    <label for="pwd">密码</label>
+                    <button type="button" class="btn-toggle-pwd" onclick="togglePassword()">
+                        <i class="far fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        保持登录状态
+                    </label>
+                    <a href="#" class="link-forgot">忘记密码？</a>
+                </div>
+
+                <button type="submit" class="btn-auth-submit">登 录</button>
+            </form>
+
+            <div class="auth-divider">
+                <span>或通过以下方式快捷登录</span>
+            </div>
+
+            <div class="social-login">
+                <button class="btn-social"><i class="fab fa-weixin"></i></button>
+                <button class="btn-social"><i class="fab fa-weibo"></i></button>
+            </div>
+
+            <div class="auth-footer">
+                还未拥有账户？ <a href="#">立即注册</a>
+            </div>
+        </div>
+    </main>
+
+                <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo serif">Full House</div>
+            <p class="footer-tagline">用自然的语言，书写平凡生活中的诗意。</p>
+            <nav class="footer-nav">
+                <a href="#">配送政策</a>
+                <a href="#">常见问题</a>
+                <a href="#">服务条款</a>
+                <a href="#">隐私政策</a>
+                <a href="contact.html">联系我们</a>
+            </nav>
+            <div class="footer-line"></div>
+            <p class="copyright">
+                © 2026 浪漫满屋 Full House. All Rights Reserved. <br>
+                <span>版权所有：浪漫满屋@hyz</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/core.js"></script>
+    <script>
+        // 1. 登录处理逻辑
+        function handleLogin(e) {
+            e.preventDefault();
+            const account = document.getElementById('account').value;
+
+            // 【关键联调】将用户名存入 localStorage，供 core.js 校验
+            localStorage.setItem('username', account);
+            localStorage.setItem('role', 'member'); // 模拟会员角色
+
+            alert('欢迎回来，' + account + '！正在进入 Full House 的花艺世界...');
+
+            // 跳转回首页
+            window.location.href = '../index.html';
+        }
+
+        // 2. 密码可见性切换
+        function togglePassword() {
+            const pwdInput = document.getElementById('pwd');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+
+</html>

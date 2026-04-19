@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Full House Floral - Style.css (核心布局与全站组件)
+   ========================================================================== */
+
+/* --- 1. 顶部公告栏 --- */
+.top-announcement {
+    background-color: var(--text-main);
+    color: var(--bg-warm);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+/* --- 2. 导航系统 (Navbar) (移出此处，在base.css已统一配置) --- */
+
+/* --- 3. 核心卡片组件 (Flower Card - 画廊风格) --- */
+.flower-card {
+    background: #fff;
+    border-radius: 24px;
+    /* iOS 标志性连续圆角 */
+    overflow: hidden;
+    transition: var(--transition-ios);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    /* 默认带一点柔和阴影，脱离背景 */
+}
+
+.flower-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    /* 悬浮时 Q弹浮起，并带有柔雾粉光晕 */
+    box-shadow: 0 25px 50px rgba(232, 198, 200, 0.35);
+}
+
+.flower-img-wrapper {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background-color: var(--bg-gray);
+    border-radius: 24px 24px 0 0;
+    /* 配合父容器圆角 */
+}
+
+.flower-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+}
+
+.flower-card:hover .flower-img-wrapper img {
+    transform: scale(1.05);
+    /* 更明显的缩放 */
+}
+
+.flower-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(242, 230, 230, 0.45);
+    /* 更浓郁温柔的粉色面纱 */
+    backdrop-filter: blur(4px);
+    /* 加强毛玻璃 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.flower-card:hover .flower-overlay {
+    opacity: 1;
+}
+
+.btn-quick-add {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-main);
+    padding: 14px 32px;
+    border-radius: 100px;
+    /* 胶囊按钮 */
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    transform: translateY(20px) scale(0.9);
+    transition: var(--transition-ios);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.flower-card:hover .btn-quick-add {
+    transform: translateY(0) scale(1);
+    /* 弹性入场 */
+}
+
+.flower-info {
+    padding: 24px 0 10px 0;
+    /* 去除左右内边距，使文字对齐图片边缘 */
+    text-align: center;
+    /* 居中排版更有杂志感 */
+}
+
+.info-top {
+    display: flex;
+    flex-direction: column;
+    /* 改为上下排列 */
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.flower-info h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-main);
+}
+
+.price {
+    color: var(--text-light);
+    /* 不用强调刺眼的红色，用灰色传递从容 */
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+
+.latin-name {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--primary-gold);
+    margin-bottom: 10px;
+}
+
+.flower-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.flower-tags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* --- 4. 品牌页脚 (Footer) --- */
+.main-footer {
+    background: var(--bg-gray);
+    border-radius: 32px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+    padding: 100px 5% 60px;
+    border: none;
+    margin-top: 100px;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #1d1d1f;
+}
+
+.footer-tagline {
+    color: #86868b;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 14px;
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.05);
+    margin: 40px auto;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #aeaeb2;
+    line-height: 1.8;
+}
+
+/* --- 5. 辅助类与通用布局 --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.warm-theme {
+    background-color: #ffffff;
+    color: #1d1d1f;
+}
+
+/* 按钮动画 */
+button,
+.btn {
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* --- 6. 首页定制排版 (Hero & Philosophy) --- */
+.hero-section {
+    position: relative;
+    height: 55vh; 
+    max-height: 550px;
+    /* 取消满屏，留出呼吸感 */
+    width: calc(100% - 80px);
+    /* 两侧留白，类似精装画册 */
+    margin: 20px auto 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--bg-gray);
+    border-radius: 32px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+   
+   
+   
+   
+   
+    box-shadow: 0 40px 100px rgba(0,0,0,0.08);
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(1.1) contrast(0.9) saturate(1.4) sepia(0.2) hue-rotate(-10deg);
+    /* 高级灰调滤镜 */
+    transition: transform 10s ease;
+}
+
+.hero-section:hover .hero-bg {
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,225,235,0.15), rgba(250,230,240,0.5));
+    backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+}
+
+.hero-content {
+    margin-top: -40px;
+    margin-top: -40px;
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    padding: 0 40px;
+}
+
+.hero-content .label-en {
+    display: block;
+    font-size: 13px;
+    color: var(--bg-warm);
+    letter-spacing: 0.3em;
+    margin-bottom: 24px;
+    font-weight: 300;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    color: var(--bg-warm);
+    line-height: 1.2;
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    /* 柔和的发光 */
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 2;
+    margin-bottom: 50px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.btn-primary {
+    background: var(--primary-gold);
+    color: var(--text-main);
+    padding: 16px 45px;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--transition-ios);
+}
+
+.btn-primary:hover {
+    background: var(--bg-warm);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--bg-warm);
+    border: 1px solid var(--bg-warm);
+    padding: 16px 45px;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--transition-ios);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-warm);
+    color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+/* 哲学及理念段落优化 */
+.philosophy-section {
+    padding: 120px 0;
+    text-align: center;
+    background: var(--bg-warm);
+}
+
+.section-title-large {
+    font-size: 2.8rem;
+    font-weight: 400;
+    margin: 20px 0 60px;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.philosophy-text {
+    font-size: 18px;
+    line-height: 2.2;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-weight: 300;
+}
+
+.link-more {
+    font-size: 13px;
+    color: var(--text-main);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--primary-gold);
+    padding-bottom: 5px;
+    transition: var(--transition-ios);
+}
+
+.link-more:hover {
+    border-bottom-color: var(--text-main);
+    color: var(--primary-gold);
+}
+
+.curated-section {
+    padding: 80px 0 140px;
+    background: var(--bg-gray);
+    border-radius: 32px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-main);
+}
+
+.flower-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+/* Occasion Section Refine */
+.scene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    /* 极窄边缝隙，画册感 */
+}
+
+.scene-item {
+    position: relative;
+    aspect-ratio: 16/9;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.scene-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: var(--transition-ios);
+}
+
+.scene-item:hover .scene-mask {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.scene-mask span {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.scene-link {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 10px 30px;
+    transition: var(--transition-ios);
+}
+
+.scene-link:hover {
+    background: white;
+    color: var(--text-main);
+}
+
+/* 通用搜索栏极简美化与悬浮效果 (iOS Spotlight Style) */
+.search-container {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    /* Removed transform so AOS animations don't conflict with centering */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 90%;
+    max-width: 820px;
+    background: rgba(250, 245, 248, 0.4);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    border-radius: 36px;
+    padding: 12px 24px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-container:hover,
+.search-container:focus-within {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.search-icon {
+    color: #666;
+    font-size: 22px;
+    margin-left: 10px;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 14px 5px;
+    font-size: 18px;
+    color: #333;
+    outline: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.search-container input::placeholder {
+    color: #999;
+    font-weight: 400;
+}
